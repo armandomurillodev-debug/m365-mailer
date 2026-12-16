@@ -2,41 +2,153 @@
 subject: Welcome to the {{ program }} program, {{ first_name }}!
 ---
 <!doctype html>
-<html>
-  <body style="margin:0;padding:0;background:#f4f5f7;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#1f2328;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-      <tr>
-        <td align="center" style="padding:32px 12px;">
-          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
-            <tr>
-              <td style="padding:28px 32px 8px;font-size:22px;font-weight:600;">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Welcome to {{ program }}</title>
+</head>
+<body style="margin:0; padding:0; background:#0b0f14;">
+  <!-- Preheader: the preview line most inboxes show next to the subject -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+    You're in, {{ first_name }}. {{ program }} starts {{ start_date }}.
+  </div>
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0; padding:0; background:#0b0f14;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <!-- Card -->
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="max-width:100%; background:#0f1720; border:1px solid #202a35; border-radius:14px;">
+
+          <!-- Header bar -->
+          <tr>
+            <td style="padding:18px 20px; border-bottom:1px solid #202a35;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td valign="middle" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:700; color:#e5e7eb;">
+                    {{ program }}
+                  </td>
+                  <td valign="middle" align="right" style="font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; color:#4fc3ff; letter-spacing:0.6px; text-transform:uppercase;">
+                    Enrollment confirmed
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:20px 20px 8px;">
+
+              <!-- Greeting -->
+              <div style="font-family:Arial, Helvetica, sans-serif; font-size:22px; font-weight:700; color:#e5e7eb;">
                 Hi {{ first_name }},
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:8px 32px;font-size:15px;line-height:1.6;">
-                <p>Thanks for signing up for <strong>{{ program }}</strong>. Your enrollment is confirmed
-                   and your first session starts on <strong>{{ start_date }}</strong>.</p>
-                <p>We have you down as <strong>{{ full_name }}</strong> at {{ email }}. If anything
-                   looks wrong, just reply to this email.</p>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:16px 32px 28px;">
-                <a href="https://example.com/getting-started"
-                   style="background:#0f6cbd;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:15px;">
-                  Get started
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:16px 32px;border-top:1px solid #e6e8eb;font-size:12px;color:#6a737d;">
-                You received this because you registered for {{ program }}.
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-  </body>
+              </div>
+              <div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#c5d0db; line-height:1.6; margin-top:10px;">
+                Thanks for signing up. Your seat in <strong style="color:#e5e7eb;">{{ program }}</strong> is reserved,
+                and here's everything you need before your first session.
+              </div>
+
+              <!-- Highlight card: enrollment details -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:18px; background:#101c28; border:2px solid #1d9bf0; border-radius:12px;">
+                <tr>
+                  <td style="padding:18px 16px;">
+                    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; color:#4fc3ff; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:8px;">
+                      Your enrollment
+                    </div>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#9aa6b2; width:110px;">Program</td>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#e5e7eb; font-weight:700;">{{ program }}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#9aa6b2;">First session</td>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#e5e7eb; font-weight:700;">{{ start_date }}</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#9aa6b2;">Registered as</td>
+                        <td style="padding:6px 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#e5e7eb;">{{ full_name }} &middot; {{ email }}</td>
+                      </tr>
+                    </table>
+
+                    <!-- Call to action -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:14px;">
+                      <tr>
+                        <td align="center" bgcolor="#1d9bf0" style="border-radius:8px;">
+                          <a href="https://example.com/getting-started" style="display:inline-block; font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:700; color:#ffffff; text-decoration:none; padding:10px 16px;">
+                            Open the getting-started guide
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Highlight card: checklist with dividers -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:16px; background:#101c28; border:2px solid #1d9bf0; border-radius:12px;">
+                <tr>
+                  <td style="padding:18px 16px;">
+                    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:700; color:#4fc3ff; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:4px;">
+                      Before day one
+                    </div>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="padding:12px 0; border-bottom:1px solid #202a35;">
+                          <div style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#e5e7eb; font-weight:700;">Add the sessions to your calendar</div>
+                          <div style="margin-top:4px; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#9aa6b2; line-height:1.5;">The schedule and meeting links are in the guide.</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:12px 0; border-bottom:1px solid #202a35;">
+                          <div style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#e5e7eb; font-weight:700;">Check your setup</div>
+                          <div style="margin-top:4px; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#9aa6b2; line-height:1.5;">A laptop with a current browser is all you need. We'll send any software ahead of time.</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:12px 0 0 0;">
+                          <div style="font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#e5e7eb; font-weight:700;">Bring a question</div>
+                          <div style="margin-top:4px; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#9aa6b2; line-height:1.5;">The first session opens with Q&amp;A, so come with something you want to learn.</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#c5d0db; line-height:1.6; margin-top:18px;">
+                If any of the details above look wrong, just reply to this email and we'll fix it.
+              </div>
+
+              <!-- Signature row -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:16px; border-top:1px solid #202a35;">
+                <tr>
+                  <td style="padding:14px 0 18px; font-family:Arial, Helvetica, sans-serif;">
+                    <div style="font-size:12px; color:#e5e7eb; font-weight:700;">The Training Team</div>
+                    <div style="font-size:12px; color:#9aa6b2; line-height:1.5; margin-top:2px;">
+                      <a href="mailto:training@example.com" style="color:#4fc3ff; text-decoration:none;">training@example.com</a>
+                      <span style="color:#6b7280;"> &middot; </span>
+                      <a href="https://example.com" style="color:#4fc3ff; text-decoration:none;">example.com</a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Footer -->
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" border="0" style="max-width:100%;">
+          <tr>
+            <td align="center" style="padding:14px 16px; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#6b7280; line-height:1.5;">
+              You're receiving this because you registered for {{ program }}.
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
 </html>

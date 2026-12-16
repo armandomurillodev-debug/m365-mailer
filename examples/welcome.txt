@@ -1,0 +1,24 @@
+---
+subject: Welcome to the {{ program }} program, {{ first_name }}!
+---
+Hi {{ first_name }},
+
+Thanks for signing up. Your seat in {{ program }} is reserved, and here's
+everything you need before your first session.
+
+YOUR ENROLLMENT
+  Program:        {{ program }}
+  First session:  {{ start_date }}
+  Registered as:  {{ full_name }} ({{ email }})
+
+Getting-started guide: https://example.com/getting-started
+
+BEFORE DAY ONE
+  - Add the sessions to your calendar. The schedule and meeting links are in the guide.
+  - Check your setup. A laptop with a current browser is all you need.
+  - Bring a question. The first session opens with Q&A.
+
+If any of the details above look wrong, just reply to this email and we'll fix it.
+
+The Training Team
+training@example.com

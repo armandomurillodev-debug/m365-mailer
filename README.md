@@ -52,6 +52,10 @@ Dry run: nothing will be sent.
 Done. sent=0 failed=0 skipped(resume)=0 previewed=4
 ```
 
+Each preview opens in a browser exactly as the email will render. Here is `examples/welcome.html` for the first row of the example CSV:
+
+<p align="center"><img src="docs/welcome-preview.png" alt="Dry-run preview of the example welcome email: a dark card with the program name, an enrollment details box, a blue call-to-action button and a checklist" width="560"></p>
+
 When you're ready to send for real, set up the app registration below, then:
 
 ```bash
@@ -130,6 +134,16 @@ Available placeholders:
 | `{{ first_name }}`, `{{ last_name }}`, `{{ email }}` | Required CSV columns |
 | `{{ full_name }}` | First and last name |
 | `{{ any_other_column }}` | Any extra CSV column, in snake_case (`Start Date` → `{{ start_date }}`) |
+
+The `examples/` folder has three templates:
+
+| File | What it shows |
+|---|---|
+| `welcome.html` | Dark-theme HTML email built with email-safe tables and inline styles (works in Outlook, Gmail and mobile clients) |
+| `welcome.txt` | The same message as plain text, for recipients or tenants that strip HTML |
+| `reminder.txt` | A short plain-text reminder |
+
+Graph sends one body per message (HTML or text, not both), so pick the HTML or plain-text version per run.
 
 Templates use [Jinja2](https://jinja.palletsprojects.com/), so conditionals and defaults also work: `{% if company %}at {{ company }}{% endif %}`, `{{ title | default("there") }}`. `--subject` overrides the header.
 

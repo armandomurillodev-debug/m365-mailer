@@ -100,7 +100,7 @@ def write_preview(out_dir: Path, r: Recipient, subject: str, body: str, content_
     path.write_text(
         "<!doctype html><meta charset='utf-8'>"
         f"<title>{html.escape(subject)}</title>"
-        "<div style='font:14px sans-serif;background:#f3f3f3;padding:12px;border-bottom:1px solid #ccc'>"
+        "<div style='font:14px sans-serif;color:#1f2328;background:#f3f3f3;padding:12px;border-bottom:1px solid #ccc'>"
         f"<b>From:</b> {html.escape(sender)}<br><b>To:</b> {html.escape(r.full_name)} &lt;{html.escape(r.email)}&gt;<br>"
         f"<b>Subject:</b> {html.escape(subject)}</div>\n{shown_body}",
         encoding="utf-8",
