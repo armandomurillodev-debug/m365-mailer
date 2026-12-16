@@ -1,0 +1,21 @@
+# Secrets: never commit these
+.env
+*.pem
+*.pfx
+*.key
+
+# Run output
+out/
+previews/
+*.log.csv
+send-log*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/

@@ -1,0 +1,9 @@
+---
+subject: Reminder: {{ program }} starts {{ start_date }}
+---
+Hi {{ first_name }},
+
+Quick reminder that {{ program }} starts on {{ start_date }}.
+
+See you there,
+The Training Team

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m365-mailer"
+version = "0.1.0"
+description = "Send personalized email to a CSV of recipients through Microsoft Graph, authenticated as a Microsoft 365 (Entra ID) app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Armando Murillo" }]
+requires-python = ">=3.10"
+dependencies = [
+    "msal>=1.28",
+    "requests>=2.31",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+]
+keywords = ["microsoft-graph", "m365", "office365", "email", "msal", "entra-id", "mail-merge"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Email",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "responses>=0.25"]
+
+[project.scripts]
+m365-mailer = "m365_mailer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
