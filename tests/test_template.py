@@ -5,7 +5,9 @@ from m365_mailer.template import EmailTemplate, TemplateError, parse_front_matte
 
 def test_front_matter_and_render(tmp_path, ada):
     p = tmp_path / "t.html"
-    p.write_text("---\nsubject: Hi {{ first_name }}\n---\n<p>Welcome {{ full_name }} to {{ program }}</p>\n")
+    p.write_text(
+        "---\nsubject: Hi {{ first_name }}\n---\n<p>Welcome {{ full_name }} to {{ program }}</p>\n"
+    )
     t = EmailTemplate.from_file(p)
     out = t.render(ada.context())
     assert out.subject == "Hi Ada"

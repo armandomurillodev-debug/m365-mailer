@@ -1,5 +1,7 @@
 # m365-mailer
 
+[![CI](https://github.com/armandomurillodev-debug/m365-mailer/actions/workflows/ci.yml/badge.svg)](https://github.com/armandomurillodev-debug/m365-mailer/actions/workflows/ci.yml)
+
 Send personalized email to a list of people from a CSV file, through **Microsoft Graph**, authenticated as a **Microsoft 365 / Entra ID app registration**. No SMTP, no shared mailbox password, no Outlook automation.
 
 ```text
@@ -202,10 +204,11 @@ Exchange Online limits apply to the sending mailbox: about **30 messages per min
 
 ```bash
 pip install -e ".[dev]"
+ruff check . && ruff format --check .
 pytest
 ```
 
-The tests mock Microsoft Graph (with [`responses`](https://github.com/getsentry/responses)) and MSAL, so they need no tenant or network.
+The tests mock Microsoft Graph (with [`responses`](https://github.com/getsentry/responses)) and MSAL, so they need no tenant or network. GitHub Actions runs the lint check, the tests and a dry run of the examples on Python 3.10 and 3.13 for every push and pull request.
 
 ## Security notes
 

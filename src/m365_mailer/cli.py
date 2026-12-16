@@ -30,7 +30,8 @@ def _load_inputs(args) -> tuple[EmailTemplate, list]:
         if unknown:
             raise TemplateError(
                 "Template uses placeholder(s) with no matching CSV column: "
-                + ", ".join(unknown) + f". Available: {', '.join(sorted(available))}"
+                + ", ".join(unknown)
+                + f". Available: {', '.join(sorted(available))}"
             )
     recipients = result.recipients
     if args.limit:
@@ -77,20 +78,33 @@ def cmd_send(args) -> int:
 
         settings = load_settings(args.env_file, sender=args.sender)
         sender = settings.sender
-        mailer = GraphMailer(token_provider(settings), sender, save_to_sent_items=not args.no_save_sent)
-        target = f"test inbox {args.redirect_to}" if args.redirect_to else f"{len(recipients)} recipients"
+        mailer = GraphMailer(
+            token_provider(settings), sender, save_to_sent_items=not args.no_save_sent
+        )
+        target = (
+            f"test inbox {args.redirect_to}"
+            if args.redirect_to
+            else f"{len(recipients)} recipients"
+        )
         print(f"\nSending as {sender} to {target} at up to {args.rate}/min.")
-        if not args.yes and not args.redirect_to:
-            if input("Type 'send' to continue: ").strip().lower() != "send":
-                print("Cancelled.")
-                return 1
+        needs_confirm = not args.yes and not args.redirect_to
+        if needs_confirm and input("Type 'send' to continue: ").strip().lower() != "send":
+            print("Cancelled.")
+            return 1
 
     summary = run(
-        recipients, template,
-        sender=sender, mailer=mailer, dry_run=args.dry_run,
+        recipients,
+        template,
+        sender=sender,
+        mailer=mailer,
+        dry_run=args.dry_run,
         preview_dir=Path(args.preview_dir) if args.preview_dir else None,
-        log_path=Path(args.log), resume=args.resume, rate_per_minute=args.rate,
-        reply_to=args.reply_to, attachments=attachments, redirect_to=args.redirect_to,
+        log_path=Path(args.log),
+        resume=args.resume,
+        rate_per_minute=args.rate,
+        reply_to=args.reply_to,
+        attachments=attachments,
+        redirect_to=args.redirect_to,
         max_failures=args.max_failures,
     )
     print(
@@ -105,33 +119,73 @@ def cmd_send(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="m365-mailer", description="Send personalized email from a CSV through Microsoft Graph.")
+    p = argparse.ArgumentParser(
+        prog="m365-mailer",
+        description="Send personalized email from a CSV through Microsoft Graph.",
+    )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     def inputs(sp):
-        sp.add_argument("-t", "--template", required=True, help="Template file (.html for HTML, anything else for plain text)")
-        sp.add_argument("-r", "--recipients", required=True, help="CSV with email, first_name, last_name columns")
-        sp.add_argument("-s", "--subject", help="Subject line (overrides the template's subject: header)")
+        sp.add_argument(
+            "-t",
+            "--template",
+            required=True,
+            help="Template file (.html for HTML, anything else for plain text)",
+        )
+        sp.add_argument(
+            "-r",
+            "--recipients",
+            required=True,
+            help="CSV with email, first_name, last_name columns",
+        )
+        sp.add_argument(
+            "-s", "--subject", help="Subject line (overrides the template's subject: header)"
+        )
         sp.add_argument("--limit", type=int, help="Only process the first N recipients")
 
-    v = sub.add_parser("validate", help="Check the CSV and template and render every email, without sending")
+    v = sub.add_parser(
+        "validate", help="Check the CSV and template and render every email, without sending"
+    )
     inputs(v)
     v.set_defaults(func=cmd_validate)
 
     s = sub.add_parser("send", help="Send the emails (use --dry-run to preview)")
     inputs(s)
     s.add_argument("--dry-run", action="store_true", help="Render only; send nothing")
-    s.add_argument("--preview-dir", help="With --dry-run, write each rendered email as an .html file here")
-    s.add_argument("--redirect-to", metavar="EMAIL", help="Deliver every email to this test inbox instead")
+    s.add_argument(
+        "--preview-dir", help="With --dry-run, write each rendered email as an .html file here"
+    )
+    s.add_argument(
+        "--redirect-to", metavar="EMAIL", help="Deliver every email to this test inbox instead"
+    )
     s.add_argument("--sender", help="Mailbox to send from (overrides M365_SENDER)")
     s.add_argument("--reply-to", help="Reply-To address")
-    s.add_argument("--attach", action="append", default=[], metavar="FILE", help="Attach a file (repeatable, <3 MB each)")
-    s.add_argument("--rate", type=float, default=DEFAULT_RATE, help=f"Max emails per minute (default {DEFAULT_RATE})")
-    s.add_argument("--log", default="send-log.csv", help="CSV log of results (default send-log.csv)")
-    s.add_argument("--resume", action="store_true", help="Skip recipients the log already marks as sent")
-    s.add_argument("--max-failures", type=int, default=10, help="Stop after this many failures (0 = never)")
-    s.add_argument("--no-save-sent", action="store_true", help="Don't keep copies in the sender's Sent Items")
+    s.add_argument(
+        "--attach",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="Attach a file (repeatable, <3 MB each)",
+    )
+    s.add_argument(
+        "--rate",
+        type=float,
+        default=DEFAULT_RATE,
+        help=f"Max emails per minute (default {DEFAULT_RATE})",
+    )
+    s.add_argument(
+        "--log", default="send-log.csv", help="CSV log of results (default send-log.csv)"
+    )
+    s.add_argument(
+        "--resume", action="store_true", help="Skip recipients the log already marks as sent"
+    )
+    s.add_argument(
+        "--max-failures", type=int, default=10, help="Stop after this many failures (0 = never)"
+    )
+    s.add_argument(
+        "--no-save-sent", action="store_true", help="Don't keep copies in the sender's Sent Items"
+    )
     s.add_argument("--env-file", help="Path to a .env file (default: ./.env)")
     s.add_argument("-y", "--yes", action="store_true", help="Skip the confirmation prompt")
     s.set_defaults(func=cmd_send)
@@ -151,7 +205,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
-        print("\nInterrupted. Re-run with --resume to continue where you left off.", file=sys.stderr)
+        print(
+            "\nInterrupted. Re-run with --resume to continue where you left off.", file=sys.stderr
+        )
         return 130
     except Exception as exc:  # AuthError and anything unexpected
         print(f"Error: {type(exc).__name__}: {exc}", file=sys.stderr)

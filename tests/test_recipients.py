@@ -10,7 +10,11 @@ def write(tmp_path, text, name="r.csv", encoding="utf-8"):
 
 
 def test_reads_flexible_headers_and_extra_columns(tmp_path):
-    p = write(tmp_path, "First Name,Last Name,E-mail,Company Name\nAda,Lovelace,ada@example.com,Analytical Engines\n")
+    p = write(
+        tmp_path,
+        "First Name,Last Name,E-mail,Company Name\n"
+        "Ada,Lovelace,ada@example.com,Analytical Engines\n",
+    )
     result = load_recipients(p)
     [r] = result.recipients
     assert (r.first_name, r.last_name, r.email) == ("Ada", "Lovelace", "ada@example.com")
