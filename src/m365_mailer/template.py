@@ -41,7 +41,7 @@ class EmailTemplate:
     source: str = "<string>"
 
     @classmethod
-    def from_file(cls, path: str | Path, subject: str | None = None) -> "EmailTemplate":
+    def from_file(cls, path: str | Path, subject: str | None = None) -> EmailTemplate:
         path = Path(path)
         text = path.read_text(encoding="utf-8")
         headers, body = parse_front_matter(text)

@@ -1,4 +1,3 @@
-import shutil
 from pathlib import Path
 
 from m365_mailer.cli import main

@@ -6,10 +6,11 @@ import csv
 import html
 import re
 import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, Iterable, Protocol
+from typing import Protocol
 
 from .graph import Attachment, GraphError, build_message
 from .recipients import Recipient
@@ -105,6 +106,12 @@ class SendLog:
             self._fh.close()
 
 
+PREVIEW_HEADER_STYLE = (
+    "font:14px sans-serif;color:#1f2328;background:#f3f3f3;"
+    "padding:12px;border-bottom:1px solid #ccc"
+)
+
+
 def _slug(email: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", email)
 
@@ -119,8 +126,9 @@ def write_preview(
     path.write_text(
         "<!doctype html><meta charset='utf-8'>"
         f"<title>{html.escape(subject)}</title>"
-        "<div style='font:14px sans-serif;color:#1f2328;background:#f3f3f3;padding:12px;border-bottom:1px solid #ccc'>"
-        f"<b>From:</b> {html.escape(sender)}<br><b>To:</b> {html.escape(r.full_name)} &lt;{html.escape(r.email)}&gt;<br>"
+        f"<div style='{PREVIEW_HEADER_STYLE}'>"
+        f"<b>From:</b> {html.escape(sender)}<br>"
+        f"<b>To:</b> {html.escape(r.full_name)} &lt;{html.escape(r.email)}&gt;<br>"
         f"<b>Subject:</b> {html.escape(subject)}</div>\n{shown_body}",
         encoding="utf-8",
     )
@@ -173,7 +181,10 @@ def run(
                 summary.previewed += 1
                 where = ""
                 if preview_dir:
-                    where = f" -> {write_preview(preview_dir, r, email.subject, email.body, email.content_type, sender)}"
+                    path = write_preview(
+                        preview_dir, r, email.subject, email.body, email.content_type, sender
+                    )
+                    where = f" -> {path}"
                 echo(f"  [dry run] {r.email}: {email.subject}{where}")
                 continue
 

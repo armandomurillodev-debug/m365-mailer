@@ -6,9 +6,9 @@ import base64
 import mimetypes
 import random
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
 from urllib.parse import quote
 
 import requests
@@ -34,7 +34,7 @@ class Attachment:
     content_b64: str
 
     @classmethod
-    def from_path(cls, path: str | Path) -> "Attachment":
+    def from_path(cls, path: str | Path) -> Attachment:
         path = Path(path)
         data = path.read_bytes()
         if len(data) > MAX_INLINE_ATTACHMENT:

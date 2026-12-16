@@ -87,10 +87,10 @@ def cmd_send(args) -> int:
             else f"{len(recipients)} recipients"
         )
         print(f"\nSending as {sender} to {target} at up to {args.rate}/min.")
-        if not args.yes and not args.redirect_to:
-            if input("Type 'send' to continue: ").strip().lower() != "send":
-                print("Cancelled.")
-                return 1
+        needs_confirm = not args.yes and not args.redirect_to
+        if needs_confirm and input("Type 'send' to continue: ").strip().lower() != "send":
+            print("Cancelled.")
+            return 1
 
     summary = run(
         recipients,
