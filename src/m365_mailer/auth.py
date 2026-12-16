@@ -30,7 +30,9 @@ def build_app(settings: Settings) -> msal.ConfidentialClientApplication:
     )
 
 
-def token_provider(settings: Settings, app: msal.ConfidentialClientApplication | None = None) -> Callable[[], str]:
+def token_provider(
+    settings: Settings, app: msal.ConfidentialClientApplication | None = None
+) -> Callable[[], str]:
     """Return a function that yields a valid access token.
 
     MSAL caches the token in memory and only goes back to Entra ID when it is close

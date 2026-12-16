@@ -50,10 +50,14 @@ class EmailTemplate:
             raise TemplateError(
                 f"{path}: no subject. Add a 'subject:' line in the --- header or pass --subject."
             )
-        return cls(subject=subj, body=body, is_html=path.suffix.lower() in HTML_SUFFIXES, source=str(path))
+        return cls(
+            subject=subj, body=body, is_html=path.suffix.lower() in HTML_SUFFIXES, source=str(path)
+        )
 
     def _env(self, autoescape: bool) -> Environment:
-        return Environment(undefined=StrictUndefined, autoescape=autoescape, keep_trailing_newline=True)
+        return Environment(
+            undefined=StrictUndefined, autoescape=autoescape, keep_trailing_newline=True
+        )
 
     def placeholders(self) -> set[str]:
         """Every variable the subject and body reference."""
@@ -91,6 +95,8 @@ def parse_front_matter(text: str) -> tuple[dict[str, str], str]:
             continue
         key, sep, value = line.partition(":")
         if not sep:
-            raise TemplateError(f"Bad header line {i + 1}: {line.strip()!r} (expected 'key: value')")
+            raise TemplateError(
+                f"Bad header line {i + 1}: {line.strip()!r} (expected 'key: value')"
+            )
         headers[key.strip().lower()] = value.strip()
     raise TemplateError("Header block opened with '---' but never closed.")

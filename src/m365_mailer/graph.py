@@ -38,7 +38,9 @@ class Attachment:
         path = Path(path)
         data = path.read_bytes()
         if len(data) > MAX_INLINE_ATTACHMENT:
-            raise ValueError(f"{path.name} is {len(data) // 1024} KB; attachments must be under 3 MB.")
+            raise ValueError(
+                f"{path.name} is {len(data) // 1024} KB; attachments must be under 3 MB."
+            )
         ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         return cls(path.name, ctype, base64.b64encode(data).decode("ascii"))
 
@@ -108,9 +110,14 @@ class GraphMailer:
         payload = {"message": message, "saveToSentItems": self.save_to_sent_items}
         attempt = 0
         while True:
-            headers = {"Authorization": f"Bearer {self.get_token()}", "Content-Type": "application/json"}
+            headers = {
+                "Authorization": f"Bearer {self.get_token()}",
+                "Content-Type": "application/json",
+            }
             try:
-                resp = self.session.post(self.url, json=payload, headers=headers, timeout=self.timeout)
+                resp = self.session.post(
+                    self.url, json=payload, headers=headers, timeout=self.timeout
+                )
             except (requests.ConnectionError, requests.Timeout) as exc:
                 if attempt >= self.max_retries:
                     raise GraphError(0, "NetworkError", str(exc)) from exc
@@ -143,6 +150,8 @@ class GraphMailer:
 def _to_error(resp: requests.Response) -> GraphError:
     try:
         err = resp.json().get("error", {})
-        return GraphError(resp.status_code, err.get("code", "Unknown"), err.get("message", resp.text[:200]))
+        return GraphError(
+            resp.status_code, err.get("code", "Unknown"), err.get("message", resp.text[:200])
+        )
     except ValueError:
         return GraphError(resp.status_code, "Unknown", resp.text[:200])

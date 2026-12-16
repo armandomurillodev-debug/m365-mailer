@@ -29,13 +29,21 @@ def test_send_posts_expected_payload(mailer):
     assert call.request.headers["Authorization"] == "Bearer TOKEN"
     body = json.loads(call.request.body)
     assert body["saveToSentItems"] is True
-    assert body["message"]["toRecipients"][0]["emailAddress"] == {"address": "ada@example.com", "name": "Ada Lovelace"}
+    assert body["message"]["toRecipients"][0]["emailAddress"] == {
+        "address": "ada@example.com",
+        "name": "Ada Lovelace",
+    }
     assert body["message"]["body"] == {"contentType": "HTML", "content": "<p>Hi</p>"}
 
 
 @responses.activate
 def test_retries_429_honoring_retry_after(mailer):
-    responses.post(URL, status=429, headers={"Retry-After": "7"}, json={"error": {"code": "TooManyRequests", "message": "slow down"}})
+    responses.post(
+        URL,
+        status=429,
+        headers={"Retry-After": "7"},
+        json={"error": {"code": "TooManyRequests", "message": "slow down"}},
+    )
     responses.post(URL, status=503)
     responses.post(URL, status=202)
     assert mailer.send(msg()) == 2
@@ -46,7 +54,9 @@ def test_retries_429_honoring_retry_after(mailer):
 @responses.activate
 def test_gives_up_after_max_retries(mailer):
     for _ in range(4):
-        responses.post(URL, status=429, json={"error": {"code": "TooManyRequests", "message": "slow down"}})
+        responses.post(
+            URL, status=429, json={"error": {"code": "TooManyRequests", "message": "slow down"}}
+        )
     with pytest.raises(GraphError) as exc:
         mailer.send(msg())
     assert exc.value.status == 429
@@ -55,7 +65,11 @@ def test_gives_up_after_max_retries(mailer):
 
 @responses.activate
 def test_does_not_retry_client_errors(mailer):
-    responses.post(URL, status=403, json={"error": {"code": "ErrorAccessDenied", "message": "Access is denied."}})
+    responses.post(
+        URL,
+        status=403,
+        json={"error": {"code": "ErrorAccessDenied", "message": "Access is denied."}},
+    )
     with pytest.raises(GraphError) as exc:
         mailer.send(msg())
     assert exc.value.code == "ErrorAccessDenied"
@@ -72,7 +86,15 @@ def test_retries_network_errors(mailer):
 def test_build_message_options(tmp_path):
     f = tmp_path / "agenda.pdf"
     f.write_bytes(b"%PDF-1.4 hi")
-    m = build_message("a@x.com", "", "S", "B", "Text", reply_to="help@x.com", attachments=[Attachment.from_path(f)])
+    m = build_message(
+        "a@x.com",
+        "",
+        "S",
+        "B",
+        "Text",
+        reply_to="help@x.com",
+        attachments=[Attachment.from_path(f)],
+    )
     assert m["toRecipients"][0]["emailAddress"]["name"] == "a@x.com"
     assert m["replyTo"] == [{"emailAddress": {"address": "help@x.com"}}]
     att = m["attachments"][0]

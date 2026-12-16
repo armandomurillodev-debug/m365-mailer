@@ -17,7 +17,13 @@ from .template import EmailTemplate, TemplateError
 
 LOG_FIELDS = ["timestamp", "row", "email", "status", "retries", "detail"]
 # Errors that will fail for every remaining recipient, so stop the run instead of retrying each.
-FATAL_CODES = {"ErrorAccessDenied", "Authorization_RequestDenied", "InvalidAuthenticationToken", "MailboxNotEnabledForRESTAPI", "ErrorInvalidUser"}
+FATAL_CODES = {
+    "ErrorAccessDenied",
+    "Authorization_RequestDenied",
+    "InvalidAuthenticationToken",
+    "MailboxNotEnabledForRESTAPI",
+    "ErrorInvalidUser",
+}
 
 
 class Mailer(Protocol):
@@ -27,7 +33,12 @@ class Mailer(Protocol):
 class RateLimiter:
     """Allow at most ``per_minute`` events per minute by spacing them evenly."""
 
-    def __init__(self, per_minute: float, clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+    def __init__(
+        self,
+        per_minute: float,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
         self.interval = 60.0 / per_minute if per_minute > 0 else 0.0
         self._clock = clock
         self._sleep = sleep
@@ -77,10 +88,16 @@ class SendLog:
     def write(self, r: Recipient, status: str, retries: int = 0, detail: str = "") -> None:
         if not self._writer:
             return
-        self._writer.writerow({
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "row": r.row, "email": r.email, "status": status, "retries": retries, "detail": detail,
-        })
+        self._writer.writerow(
+            {
+                "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "row": r.row,
+                "email": r.email,
+                "status": status,
+                "retries": retries,
+                "detail": detail,
+            }
+        )
         self._fh.flush()  # so a crash or Ctrl+C still leaves an accurate log for --resume
 
     def close(self) -> None:
@@ -92,7 +109,9 @@ def _slug(email: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", email)
 
 
-def write_preview(out_dir: Path, r: Recipient, subject: str, body: str, content_type: str, sender: str) -> Path:
+def write_preview(
+    out_dir: Path, r: Recipient, subject: str, body: str, content_type: str, sender: str
+) -> Path:
     """Write a browser-viewable preview of one rendered email."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{r.row:05d}_{_slug(r.email)}.html"
@@ -158,8 +177,18 @@ def run(
                 echo(f"  [dry run] {r.email}: {email.subject}{where}")
                 continue
 
-            to_email, to_name = (redirect_to, f"{r.full_name} (test)") if redirect_to else (r.email, r.full_name)
-            message = build_message(to_email, to_name, email.subject, email.body, email.content_type, reply_to, attachments)
+            to_email, to_name = (
+                (redirect_to, f"{r.full_name} (test)") if redirect_to else (r.email, r.full_name)
+            )
+            message = build_message(
+                to_email,
+                to_name,
+                email.subject,
+                email.body,
+                email.content_type,
+                reply_to,
+                attachments,
+            )
             limiter.wait()
             try:
                 retries = mailer.send(message)  # type: ignore[union-attr]
@@ -169,14 +198,21 @@ def run(
                 log.write(r, "failed", detail=str(exc))
                 echo(f"  x {r.email}: {exc}")
                 if exc.code in FATAL_CODES or exc.status in (401, 403):
-                    summary.aborted = f"stopped: {exc.code} means no other email will succeed either"
+                    summary.aborted = (
+                        f"stopped: {exc.code} means no other email will succeed either"
+                    )
                     break
                 if max_failures and summary.failed >= max_failures:
                     summary.aborted = f"stopped after {summary.failed} failures"
                     break
                 continue
             summary.sent += 1
-            log.write(r, "sent", retries=retries, detail=f"redirected to {redirect_to}" if redirect_to else "")
+            log.write(
+                r,
+                "sent",
+                retries=retries,
+                detail=f"redirected to {redirect_to}" if redirect_to else "",
+            )
             echo(f"  ok {r.email}" + (f" (after {retries} retries)" if retries else ""))
     finally:
         log.close()
